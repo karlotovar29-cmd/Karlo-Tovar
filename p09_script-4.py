@@ -1,108 +1,72 @@
 #Karlo Ramsés Del Razo Tovar
 from turtle import *
-import random
+from colorsys import *
 
 bgcolor("black")
 speed(0)
-
-def pluma(x, y, size, color):
-    penup()
-    goto(x, y)
-    pendown()
-    pencolor(color)
-    fillcolor(color)
-    begin_fill()
-    circle(size, steps=3)  # triángulo como pluma estilizada
-    end_fill()
-
-# Cuerpo
-penup()
-goto(0, -150)
-pendown()
-color("saddle brown")
-begin_fill()
-circle(120)
-end_fill()
-
-# Cabeza
-penup()
-goto(0, 80)
-pendown()
-color("peru")
-begin_fill()
-circle(90)
-end_fill()
-
-# Ojos
-for x in [-40, 40]:
-    penup()
-    goto(x, 130)
-    pendown()
-    color("white")
-    begin_fill()
-    circle(30)
-    end_fill()
-    penup()
-    goto(x, 130)
-    pendown()
-    color("black")
-    begin_fill()
-    circle(15)
-    end_fill()
-
-# Pico
-penup()
-goto(0, 100)
-pendown()
-color("gold")
-begin_fill()
-goto(-15, 70)
-goto(15, 70)
-goto(0, 100)
-end_fill()
-
-# Plumas decorativas
-colors = ["sienna", "chocolate", "dark goldenrod", "peru"]
-for i in range(50):
-    x = random.randint(-80, 80)
-    y = random.randint(-150, 50)
-    pluma(x, y, random.randint(5, 10), random.choice(colors))
-
-# Patas con garras
-color("goldenrod")
-pensize(5)
-for x in [-40, 40]:
-    penup()
-    goto(x, -150)
-    pendown()
-    goto(x, -180)
-    for claw in [-10, 0, 10]:
-        penup()
-        goto(x+claw, -180)
-        pendown()
-        goto(x+claw, -190)
-
-# Alas extendidas
-color("saddle brown")
 pensize(3)
 
-# Ala izquierda
-penup()
-goto(-120, 50)
-pendown()
-begin_fill()
-setheading(180)
-circle(150, 90)  # arco amplio hacia la izquierda
-end_fill()
+h = 0
 
-# Ala derecha
+def color_random():
+    global h
+    color(hsv_to_rgb(h, 1, 1))
+    h += 0.02
+
+def linea(x1, y1, x2, y2):
+    penup()
+    goto(x1, y1)
+    pendown()
+    goto(x2, y2)
+
+# R
+color_random()
+linea(-280, 100, -280, -100)
+linea(-280, 100, -230, 100)
+linea(-280, 0, -230, 0)
+linea(-230, 100, -230, 0)
+linea(-280, 0, -230, -100)
+
+# A
+color_random()
+linea(-200, -100, -175, 100)
+linea(-150, -100, -175, 100)
+linea(-190, 0, -160, 0)
+
+# M
+color_random()
+linea(-120, -100, -120, 100)
+linea(-120, 100, -95, 0)
+linea(-95, 0, -70, 100)
+linea(-70, 100, -70, -100)
+
+# S
+color_random()
+linea(-40, 100, 10, 100)
+linea(-40, 100, -40, 0)
+linea(-40, 0, 10, 0)
+linea(10, 0, 10, -100)
+linea(-40, -100, 10, -100)
+
+# É
+color_random()
+linea(40, 100, 90, 100)
+linea(40, 100, 40, -100)
+linea(40, 0, 85, 0)
+linea(40, -100, 90, -100)
 penup()
-goto(120, 50)
+goto(65, 115)
 pendown()
-begin_fill()
-setheading(0)
-circle(-150, 90)  # arco amplio hacia la derecha
-end_fill()
+color_random()
+linea(55, 120, 75, 120)
+
+# S
+color_random()
+linea(120, 100, 170, 100)
+linea(120, 100, 120, 0)
+linea(120, 0, 170, 0)
+linea(170, 0, 170, -100)
+linea(120, -100, 170, -100)
 
 hideturtle()
 done()
